@@ -1,0 +1,13 @@
+{
+  "project": "release-watch-2bc80",
+  "date": "2026-12-02",
+  "checks": [
+    "Email sign-up and password sign-in: PASS",
+    "Firestore create/read/rename/read-state: PASS",
+    "Unauthenticated and cross-account access denied: PASS",
+    "Document validation rejects oversized display name: PASS",
+    "Firestore delete: PASS",
+    "Temporary test accounts and records cleaned up: PASS"
+  ],
+  "boundary": "REST backend only. Xcode/iOS runtime and screenshots not verified."
+}

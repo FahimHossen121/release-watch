@@ -1,0 +1,33 @@
+.build/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+ReleaseWatch/GoogleService-Info.plist
+*.zip
+
+# Local credentials and Firebase client configuration (sent privately to Khalid).
+.env
+.env.*
+!.env.example
+**/GoogleService-Info.plist
+**/*service-account*.json
+**/*serviceAccount*.json
+*.p8
+*.p12
+*.pem
+*.key
+
+# Local VM, generated caches, reference material and machine-specific evidence.
+/VM/
+/BrowserPreview/
+__pycache__/
+.DS_Store
+/docs/build-logs/
+/docs/VM_PROGRESS.md
+/docs/reference-check.json
+/docs/report-reference-notes.md
+/docs/superpowers/
+/Report/reference/
+/Report/rendered/
+/Report/QA.md

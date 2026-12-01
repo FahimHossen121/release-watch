@@ -1,0 +1,10 @@
+{
+  "xcode_build_verified": false,
+  "firebase_verified": false,
+  "results_summary": "11 core tests and 11 Swift source syntax checks passed; live Firebase REST backend tests passed. Native iOS/Xcode build and Firebase SDK runtime remain unverified.",
+  "screenshots": "Six genuine runtime images required; see screenshots/README.md.",
+  "backend_rest_verified": true,
+  "core_test_count": 11,
+  "swift_syntax_file_count": 11,
+  "backend_evidence": "../docs/cloud-smoke-results.json"
+}

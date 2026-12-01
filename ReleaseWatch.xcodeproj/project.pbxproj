@@ -1,0 +1,98 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AE00BB72CAFFD660C1F17DFF = {isa = PBXBuildFile; fileRef = 70EB7FE7E9AB8F7D628EC11E;};
+		BC6B5A191EB46B993ADD84DE = {isa = PBXBuildFile; fileRef = 47B6E9E1DA73E98C51B8E2B9;};
+		8A7DB01EB248FDAC3376D6A6 = {isa = PBXBuildFile; fileRef = 78F8A4861D177D180B58CC67;};
+		12B5C467B832D58615A65B63 = {isa = PBXBuildFile; fileRef = D66CBE466BDBC9CCDF479523;};
+		B3C0B9DAAA9A66F1FC85DAEF = {isa = PBXBuildFile; fileRef = 00483078812D349D9D482DF8;};
+		08D6B2ECFA17B6854F7ED2EC = {isa = PBXBuildFile; fileRef = 0BBBD1A77091560FE158785C;};
+		1BA3FD42C7BD801EE7FD099A = {isa = PBXBuildFile; fileRef = F13F2A9EF38C437B09CBB23C;};
+		3AC2D917D6BB4B8EBAD3030C = {isa = PBXBuildFile; fileRef = 4F47460ED86D95B39EC9290A;};
+		58F8D90CED0DE2113E0715BA = {isa = PBXBuildFile; fileRef = 902A1837158B2D1A0EC4929D;};
+		BF94DB497E18CFA34037A8B0 = {isa = PBXBuildFile; fileRef = BDEABED9B7B570A96393064B;};
+		5F85D5369773F5152A1221D4 = {isa = PBXBuildFile; fileRef = 3DF00F392859AA6BAD6EE7F0;};
+		F5444DC3ACD49318A455B7E0 = {isa = PBXBuildFile; fileRef = E26038280B2CA516294E93AF;};
+		BF7E3E1D999D14C52CFD1FF5 = {isa = PBXBuildFile; fileRef = CE4BC13C2991BE0A0320F91D;};
+		EAD156D9ED9F36A65B4446C7 = {isa = PBXBuildFile; productRef = E311086BCEBF682FBA748343;};
+		A55E9973A5A5AD3FF56E507D = {isa = PBXBuildFile; productRef = 4DD5B76DFE56E73282554C3E;};
+		04173EA4BD28540780371BDA = {isa = PBXBuildFile; productRef = F90DFE1292B27FFFA2C12C33;};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		70EB7FE7E9AB8F7D628EC11E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GitHubService.swift"; path = "ReleaseWatch/Core/GitHubService.swift"; sourceTree = SOURCE_ROOT;};
+		47B6E9E1DA73E98C51B8E2B9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalWatchStore.swift"; path = "ReleaseWatch/Core/LocalWatchStore.swift"; sourceTree = SOURCE_ROOT;};
+		78F8A4861D177D180B58CC67 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Models.swift"; path = "ReleaseWatch/Core/Models.swift"; sourceTree = SOURCE_ROOT;};
+		D66CBE466BDBC9CCDF479523 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReleaseWatchApp.swift"; path = "ReleaseWatch/ReleaseWatchApp.swift"; sourceTree = SOURCE_ROOT;};
+		00483078812D349D9D482DF8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthViewModel.swift"; path = "ReleaseWatch/Services/AuthViewModel.swift"; sourceTree = SOURCE_ROOT;};
+		0BBBD1A77091560FE158785C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FirebaseSetup.swift"; path = "ReleaseWatch/Services/FirebaseSetup.swift"; sourceTree = SOURCE_ROOT;};
+		F13F2A9EF38C437B09CBB23C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WatchlistViewModel.swift"; path = "ReleaseWatch/Services/WatchlistViewModel.swift"; sourceTree = SOURCE_ROOT;};
+		4F47460ED86D95B39EC9290A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppRootView.swift"; path = "ReleaseWatch/Views/AppRootView.swift"; sourceTree = SOURCE_ROOT;};
+		902A1837158B2D1A0EC4929D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReleaseDetailView.swift"; path = "ReleaseWatch/Views/ReleaseDetailView.swift"; sourceTree = SOURCE_ROOT;};
+		BDEABED9B7B570A96393064B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RepositoryFormView.swift"; path = "ReleaseWatch/Views/RepositoryFormView.swift"; sourceTree = SOURCE_ROOT;};
+		3DF00F392859AA6BAD6EE7F0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WatchlistView.swift"; path = "ReleaseWatch/Views/WatchlistView.swift"; sourceTree = SOURCE_ROOT;};
+		E26038280B2CA516294E93AF = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "ReleaseWatch/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT;};
+		CE4BC13C2991BE0A0320F91D = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ReleaseWatch/Resources/sample-releases.json"; sourceTree = SOURCE_ROOT;};
+		8188156BFA871DF06473143B = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "ReleaseWatch/ReleaseWatch.entitlements"; sourceTree = SOURCE_ROOT;};
+		1AEAABBD4F4FE297E2827C0B = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ReleaseWatch.app"; sourceTree = BUILT_PRODUCTS_DIR;};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1FC920EC1855B71D8B096316 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (EAD156D9ED9F36A65B4446C7, A55E9973A5A5AD3FF56E507D, 04173EA4BD28540780371BDA,); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2270D355C329FEAE09F0D6BD = {isa = PBXGroup; children = (70EB7FE7E9AB8F7D628EC11E, 47B6E9E1DA73E98C51B8E2B9, 78F8A4861D177D180B58CC67, D66CBE466BDBC9CCDF479523, 00483078812D349D9D482DF8, 0BBBD1A77091560FE158785C, F13F2A9EF38C437B09CBB23C, 4F47460ED86D95B39EC9290A, 902A1837158B2D1A0EC4929D, BDEABED9B7B570A96393064B, 3DF00F392859AA6BAD6EE7F0, E26038280B2CA516294E93AF, CE4BC13C2991BE0A0320F91D, 8188156BFA871DF06473143B,); name = "ReleaseWatch"; sourceTree = "<group>";};
+		22803A68AEC8DB81E73CC740 = {isa = PBXGroup; children = (1AEAABBD4F4FE297E2827C0B,); name = "Products"; sourceTree = "<group>";};
+		7B0E00D5EBAFC853D0DA1C2D = {isa = PBXGroup; children = (2270D355C329FEAE09F0D6BD, 22803A68AEC8DB81E73CC740,); sourceTree = "<group>";};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CE9F8BDD5EF528BD84EC1804 = {isa = PBXNativeTarget; buildConfigurationList = AEBE5D2973B7869EDA44C38A; buildPhases = (00171C7047BF9A14E1CE1F3D, 1FC920EC1855B71D8B096316, E885AD410FDD90825756227E, 359962519B77B2E874037BDB,); buildRules = (); dependencies = (); name = ReleaseWatch; packageProductDependencies = (E311086BCEBF682FBA748343, 4DD5B76DFE56E73282554C3E, F90DFE1292B27FFFA2C12C33,); productName = ReleaseWatch; productReference = 1AEAABBD4F4FE297E2827C0B; productType = "com.apple.product-type.application";};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		2D63EC5F1D9D79FAE8A09866 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1400; TargetAttributes = {CE9F8BDD5EF528BD84EC1804 = {CreatedOnToolsVersion = 14.0; ProvisioningStyle = Automatic; SystemCapabilities = {com.apple.Keychain = {enabled = 1;};};};};}; buildConfigurationList = B021E2E7F4E2EA65FEBA2355; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = 7B0E00D5EBAFC853D0DA1C2D; packageReferences = (80FFCA449EF3186191786F0F,); productRefGroup = 22803A68AEC8DB81E73CC740; projectDirPath = ""; projectRoot = ""; targets = (CE9F8BDD5EF528BD84EC1804,);};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E885AD410FDD90825756227E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (F5444DC3ACD49318A455B7E0, BF7E3E1D999D14C52CFD1FF5,); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		359962519B77B2E874037BDB = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Copy optional Firebase configuration"; runOnlyForDeploymentPostprocessing = 0; shellPath = "/bin/sh"; shellScript = "set -eu\nconfiguration_file=\"${SRCROOT}/ReleaseWatch/GoogleService-Info.plist\"\ndestination=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$configuration_file\" ]; then\n    /bin/mkdir -p \"$(/usr/bin/dirname \"$destination\")\"\n    /bin/cp \"$configuration_file\" \"$destination\"\nelse\n    /bin/rm -f \"$destination\"\n    echo \"Release Watch: no Firebase configuration. Local Demo remains available.\"\nfi\n"; showEnvVarsInLog = 0;};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00171C7047BF9A14E1CE1F3D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AE00BB72CAFFD660C1F17DFF, BC6B5A191EB46B993ADD84DE, 8A7DB01EB248FDAC3376D6A6, 12B5C467B832D58615A65B63, B3C0B9DAAA9A66F1FC85DAEF, 08D6B2ECFA17B6854F7ED2EC, 1BA3FD42C7BD801EE7FD099A, 3AC2D917D6BB4B8EBAD3030C, 58F8D90CED0DE2113E0715BA, BF94DB497E18CFA34037A8B0, 5F85D5369773F5152A1221D4,); runOnlyForDeploymentPostprocessing = 0;};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4CFF2B6DFBD02241077D3C2F = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_EMPTY_BODY = YES; CLANG_WARN_INT_CONVERSION = YES; CLANG_WARN_UNREACHABLE_CODE = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu11; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)",);}; name = Debug;};
+		C8EC3A79307A0B3C18983049 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "ReleaseWatch/ReleaseWatch.entitlements"; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Release Watch"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); MARKETING_VERSION = 1.0; OTHER_LDFLAGS = ("$(inherited)", "-ObjC",); PRODUCT_BUNDLE_IDENTIFIER = com.student.ReleaseWatch; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1;}; name = Debug;};
+		5BF3020A174ADCE82DAC9AE0 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CLANG_WARN_BOOL_CONVERSION = YES; CLANG_WARN_CONSTANT_CONVERSION = YES; CLANG_WARN_EMPTY_BODY = YES; CLANG_WARN_INT_CONVERSION = YES; CLANG_WARN_UNREACHABLE_CODE = YES; COPY_PHASE_STRIP = NO; ENABLE_STRICT_OBJC_MSGSEND = YES; GCC_C_LANGUAGE_STANDARD = gnu11; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_OPTIMIZATION_LEVEL = "-O"; ENABLE_TESTABILITY = NO; ONLY_ACTIVE_ARCH = NO;}; name = Release;};
+		A1C1FBCD5E65DCB9B6C07FA8 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor; CODE_SIGN_STYLE = Automatic; CODE_SIGN_ENTITLEMENTS = "ReleaseWatch/ReleaseWatch.entitlements"; CURRENT_PROJECT_VERSION = 1; ENABLE_PREVIEWS = YES; ENABLE_USER_SCRIPT_SANDBOXING = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "Release Watch"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 16.0; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",); MARKETING_VERSION = 1.0; OTHER_LDFLAGS = ("$(inherited)", "-ObjC",); PRODUCT_BUNDLE_IDENTIFIER = com.student.ReleaseWatch; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1;}; name = Release;};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B021E2E7F4E2EA65FEBA2355 = {isa = XCConfigurationList; buildConfigurations = (4CFF2B6DFBD02241077D3C2F, 5BF3020A174ADCE82DAC9AE0,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		AEBE5D2973B7869EDA44C38A = {isa = XCConfigurationList; buildConfigurations = (C8EC3A79307A0B3C18983049, A1C1FBCD5E65DCB9B6C07FA8,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		80FFCA449EF3186191786F0F = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/firebase/firebase-ios-sdk"; requirement = {kind = exactVersion; version = 10.9.0;};};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E311086BCEBF682FBA748343 = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseCore;};
+		4DD5B76DFE56E73282554C3E = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseAuth;};
+		F90DFE1292B27FFFA2C12C33 = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseFirestore;};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 2D63EC5F1D9D79FAE8A09866;
+}
