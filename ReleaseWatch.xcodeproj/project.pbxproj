@@ -19,7 +19,6 @@
 		5F85D5369773F5152A1221D4 = {isa = PBXBuildFile; fileRef = 3DF00F392859AA6BAD6EE7F0;};
 		F5444DC3ACD49318A455B7E0 = {isa = PBXBuildFile; fileRef = E26038280B2CA516294E93AF;};
 		BF7E3E1D999D14C52CFD1FF5 = {isa = PBXBuildFile; fileRef = CE4BC13C2991BE0A0320F91D;};
-		EAD156D9ED9F36A65B4446C7 = {isa = PBXBuildFile; productRef = E311086BCEBF682FBA748343;};
 		A55E9973A5A5AD3FF56E507D = {isa = PBXBuildFile; productRef = 4DD5B76DFE56E73282554C3E;};
 		04173EA4BD28540780371BDA = {isa = PBXBuildFile; productRef = F90DFE1292B27FFFA2C12C33;};
 /* End PBXBuildFile section */
@@ -43,7 +42,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		1FC920EC1855B71D8B096316 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (EAD156D9ED9F36A65B4446C7, A55E9973A5A5AD3FF56E507D, 04173EA4BD28540780371BDA,); runOnlyForDeploymentPostprocessing = 0;};
+		1FC920EC1855B71D8B096316 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A55E9973A5A5AD3FF56E507D, 04173EA4BD28540780371BDA,); runOnlyForDeploymentPostprocessing = 0;};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -53,7 +52,7 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		CE9F8BDD5EF528BD84EC1804 = {isa = PBXNativeTarget; buildConfigurationList = AEBE5D2973B7869EDA44C38A; buildPhases = (00171C7047BF9A14E1CE1F3D, 1FC920EC1855B71D8B096316, E885AD410FDD90825756227E, 359962519B77B2E874037BDB,); buildRules = (); dependencies = (); name = ReleaseWatch; packageProductDependencies = (E311086BCEBF682FBA748343, 4DD5B76DFE56E73282554C3E, F90DFE1292B27FFFA2C12C33,); productName = ReleaseWatch; productReference = 1AEAABBD4F4FE297E2827C0B; productType = "com.apple.product-type.application";};
+		CE9F8BDD5EF528BD84EC1804 = {isa = PBXNativeTarget; buildConfigurationList = AEBE5D2973B7869EDA44C38A; buildPhases = (00171C7047BF9A14E1CE1F3D, 1FC920EC1855B71D8B096316, E885AD410FDD90825756227E, 359962519B77B2E874037BDB, 94BF30CF204D8C04A5B2F913,); buildRules = (); dependencies = (); name = ReleaseWatch; packageProductDependencies = (4DD5B76DFE56E73282554C3E, F90DFE1292B27FFFA2C12C33,); productName = ReleaseWatch; productReference = 1AEAABBD4F4FE297E2827C0B; productType = "com.apple.product-type.application";};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -66,6 +65,7 @@
 
 /* Begin PBXShellScriptBuildPhase section */
 		359962519B77B2E874037BDB = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Copy optional Firebase configuration"; runOnlyForDeploymentPostprocessing = 0; shellPath = "/bin/sh"; shellScript = "set -eu\nconfiguration_file=\"${SRCROOT}/ReleaseWatch/GoogleService-Info.plist\"\ndestination=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\nif [ -f \"$configuration_file\" ]; then\n    /bin/mkdir -p \"$(/usr/bin/dirname \"$destination\")\"\n    /bin/cp \"$configuration_file\" \"$destination\"\nelse\n    /bin/rm -f \"$destination\"\n    echo \"Release Watch: no Firebase configuration. Local Demo remains available.\"\nfi\n"; showEnvVarsInLog = 0;};
+		94BF30CF204D8C04A5B2F913 = {isa = PBXShellScriptBuildPhase; alwaysOutOfDate = 1; buildActionMask = 2147483647; files = (); inputPaths = (); outputPaths = (); name = "Fix embedded framework bundle IDs"; runOnlyForDeploymentPostprocessing = 0; shellPath = "/bin/sh"; shellScript = "set -eu\n# Firebase 10.9.0 ships gRPC frameworks whose bundle IDs contain '+', which newer Xcode rejects during app validation.\nframeworks_dir=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\n[ -d \"$frameworks_dir\" ] || exit 0\nfor plist in \"$frameworks_dir\"/*.framework/Info.plist; do\n    [ -f \"$plist\" ] || continue\n    identifier=$(/usr/libexec/PlistBuddy -c \"Print :CFBundleIdentifier\" \"$plist\" 2>/dev/null || true)\n    case \"$identifier\" in\n        *+*)\n            cleaned=$(printf '%s' \"$identifier\" | /usr/bin/sed 's/+/p/g')\n            /usr/libexec/PlistBuddy -c \"Set :CFBundleIdentifier $cleaned\" \"$plist\"\n            echo \"Release Watch: framework bundle ID $identifier -> $cleaned\"\n            ;;\n    esac\ndone\n"; showEnvVarsInLog = 0;};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -89,7 +89,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		E311086BCEBF682FBA748343 = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseCore;};
 		4DD5B76DFE56E73282554C3E = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseAuth;};
 		F90DFE1292B27FFFA2C12C33 = {isa = XCSwiftPackageProductDependency; package = 80FFCA449EF3186191786F0F; productName = FirebaseFirestore;};
 /* End XCSwiftPackageProductDependency section */

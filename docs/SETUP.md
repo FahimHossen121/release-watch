@@ -2,7 +2,7 @@
 
 ## Lab-compatible project
 
-Open `ReleaseWatch.xcodeproj` on a Mac. The project targets **iOS 16.0**, uses Swift 5.7-compatible code, and pins **Firebase 10.9.0** through Swift Package Manager, matching the supplied friend's setup for Xcode 14.0. Keep the package rule **Exact Version 10.9.0**. Do not upgrade it on the lab machine without testing the new toolchain. Products are FirebaseCore, FirebaseAuth and FirebaseFirestore.
+Open `ReleaseWatch.xcodeproj` on a Mac. The project targets **iOS 16.0**, uses Swift 5.7-compatible code, and pins **Firebase 10.9.0** through Swift Package Manager, matching the supplied friend's setup for Xcode 14.0. Keep the package rule **Exact Version 10.9.0**. Do not upgrade it on the lab machine without testing the new toolchain. The direct products are FirebaseAuth and FirebaseFirestore; FirebaseCore is available transitively. The returned successful build uses simulator SDK 26.5 / Xcode build 17F113, with the shared Package.resolved retained. Older toolchains have not been retested against those resolved revisions.
 
 Let package resolution finish, choose an installed iOS 16 simulator and press **Command–R**. Simulator builds normally do not require a paid developer account. For a physical iPhone, select your signing team, enable Developer Mode where required, and confirm the phone supports the deployment target. If you change the bundle ID, register that same ID in Firebase.
 
@@ -29,4 +29,4 @@ GitHub's unauthenticated public API is limited per IP, so a shared lab network c
 - Auth persistence errors: check Signing & Capabilities; the lecture recommends **Keychain Sharing**. If adding it, use Xcode's capability controls and a signing team appropriate to the target.
 - Do **not** delete or replace Firebase SDK source files using the old lecture workaround. Preserve the exact dependency and diagnose the actual compiler error.
 
-Before delivery, run the app on the presentation machine, verify native live GitHub and Firebase CRUD, capture real screenshots, and print the report required by the notice. The cloud backend is verified as described above. The **Xcode simulator build, native UI and native Firebase SDK flow remain unverified** in this Windows workspace. Portable tests and backend REST checks do not replace that gate.
+Before delivery, run the app on the presentation machine, verify native live GitHub and Firebase CRUD, capture real screenshots, and print the report required by the notice. The cloud backend is verified as described above. Khalid returned a successful **Xcode simulator build**, 11 passing Mac core tests and six native app screenshots. Those screenshots use Local Demo with live GitHub requests. The **native Firebase SDK sign-in and Firestore workflow remain unverified** by the returned material. Portable tests and backend REST checks do not replace that gate.

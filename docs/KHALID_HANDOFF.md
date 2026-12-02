@@ -1,5 +1,7 @@
 # Mac build and app handoff
 
+**Return received 2 December:** the simulator build succeeded, 11 tests passed, and six native screenshots were supplied. The screenshots use Local Demo with live GitHub requests. The remaining app-level verification is Firebase sign-up/sign-in, Firestore CRUD and persistence; it is not established by Local Demo. See VALIDATION.md for the current record. The instructions below remain available for rerunning checks.
+
 ## What to use
 
 Please use the **full private ZIP**, the `ReleaseWatch.xcodeproj` inside it, and the included student Firebase plist at `ReleaseWatch/GoogleService-Info.plist`. The plist is excluded from Git. If you use the public repository `FahimHossen121/release-watch` instead, ask Fahim for the plist separately and place it at that path before building.
@@ -33,4 +35,4 @@ Capture genuine app and Firebase-console screenshots using `bash scripts/capture
 - The Xcode version, simulator/device model and iOS version.
 - A short note confirming which app checks passed, plus exact errors for anything that failed.
 
-**Current validation limit:** The Firebase backend has been REST-tested, but the native Xcode build, simulator launch, Swift Firebase SDK flow and actual screenshots are not yet verified. These checks on the Mac are still required.
+**Current validation limit:** Native build and app screenshots have now been supplied. Native Firebase sign-in and cloud CRUD still require a separate check. The backend REST checks passed.

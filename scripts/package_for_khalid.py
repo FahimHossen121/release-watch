@@ -10,13 +10,14 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT.parent / "ReleaseWatch_2207007_Khalid.zip"
+OUT = ROOT.parent / "ReleaseWatch_2207007_delivery.zip"
 CONFIG = Path("ReleaseWatch/GoogleService-Info.plist")
 config = plistlib.loads((ROOT / CONFIG).read_bytes())
 assert config["BUNDLE_ID"] == "com.student.ReleaseWatch"
 assert config["PROJECT_ID"] == "release-watch-2bc80"
 tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
 files = [Path(name) for name in tracked if name] + [CONFIG]
+files += [p.relative_to(ROOT) for p in (ROOT / "docs/build-logs").glob("*.log")]
 assert Path("ReleaseWatch.xcodeproj/project.pbxproj") in files
 assert Path("docs/KHALID_HANDOFF.md") in files
 assert not any(p.parts[0] in {"VM", ".git", "BrowserPreview"} for p in files)

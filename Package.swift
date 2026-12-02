@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ReleaseWatchCore",
+    platforms: [.macOS(.v12), .iOS(.v16)],
     products: [.library(name: "ReleaseWatchCore", targets: ["ReleaseWatchCore"])],
     targets: [
         .target(name: "ReleaseWatchCore", path: "ReleaseWatch/Core"),

@@ -1,5 +1,11 @@
 # Release Watch delivery review
 
+## 2 December returned-build update
+
+Khalid's returned logs record a successful generic iOS Simulator build (SDK 26.5, Xcode build 17F113, signing disabled) and 11 passing Mac XCTest cases. His project/generator changes and Package.resolved were reviewed and preserved byte-for-byte. No app Swift source changed. The six returned native images show Local Demo with live GitHub release data. Native Firebase cloud flow and signed physical-device builds remain unverified. See BUILD_EVIDENCE.json and VALIDATION.md.
+
+The following records the earlier source review before that returned Mac build.
+
 Review scope: current Core, Services, Views, Firebase rules and classic Xcode project. No Swift implementation files changed during this review.
 
 ## Earlier findings resolved

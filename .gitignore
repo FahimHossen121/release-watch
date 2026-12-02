@@ -20,6 +20,7 @@ ReleaseWatch/GoogleService-Info.plist
 
 # Local VM, generated caches, reference material and machine-specific evidence.
 /VM/
+/Received/
 /BrowserPreview/
 __pycache__/
 .DS_Store
@@ -30,4 +31,6 @@ __pycache__/
 /docs/superpowers/
 /Report/reference/
 /Report/rendered/
+/Report/rendered-final/
+/Report/*_DRAFT.*
 /Report/QA.md

@@ -13,16 +13,17 @@ SHOTS = BASE / "screenshots"
 SHOTS.mkdir(exist_ok=True)
 CONFIG = BASE / "evidence.json"
 evidence = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
-verified = evidence.get("xcode_build_verified", False) and evidence.get("firebase_verified", False)
 figures = [
-    ("01-sign-in.png", "Sign-in and registration screen", "Capture the actual app showing the email and password form. Do not include a real password."),
-    ("02-watchlist.png", "Watchlist with latest releases and unread filter", "Capture the actual list after a live GitHub refresh. Keep version and data-source labels visible."),
-    ("03-add-edit.png", "Adding or editing a followed repository", "Capture repository validation or a valid add/edit form in the running app."),
-    ("04-release-details.png", "Release detail and read-state action", "Capture real release notes, the source/fetch label and Mark as Read or Mark as Unread action."),
-    ("05-firestore.png", "Account-scoped watchlist in Cloud Firestore", "Capture the student's own Firestore data. Hide account identifiers not needed for the report."),
-    ("06-validation.png", "Error handling or persisted read state", "Capture a real invalid repository error or the saved state after signing out and back in."),
+    ("01-sign-in.png", "Sign-in and registration interface", "The configured app presents email/password authentication and a separate Local Demo entry."),
+    ("02-empty-watchlist.png", "Empty watchlist in Local Demo", "Local Demo saves on the device. Offline Samples is switched off."),
+    ("03-add-repository.png", "Add Repository form", "The form accepts a public repository and an optional display name."),
+    ("04-watchlist.png", "Watchlist with live GitHub releases", "The Local Demo list contains Rectangle and SwiftLint, with fetched versions and timestamps."),
+    ("05-release-detail.png", "SwiftLint release details", "The detail screen displays the fetched version, publication date, unread state and release notes."),
+    ("06-account-menu.png", "Local Demo account menu", "The account menu identifies local storage and offers Leave Local Demo."),
 ]
-complete = verified and all((SHOTS / f[0]).exists() for f in figures)
+# A completed document can record a remaining test limitation honestly. Never
+# infer native Firebase verification merely from Local Demo screenshots.
+complete = evidence.get("xcode_build_verified", False) and all((SHOTS / f[0]).exists() for f in figures)
 if complete:
     OUT = BASE / "ReleaseWatch_Project_Report_2207007.docx"
 
@@ -99,6 +100,29 @@ def figure(n,rec):
     para=doc.add_paragraph(f'Figure {n}: {title}','Caption');para.alignment=WD_ALIGN_PARAGRAPH.CENTER
     para.paragraph_format.space_after=Pt(12)
 
+def figure_pair(first_number, records):
+    t = doc.add_table(rows=2, cols=2)
+    t.autofit = False
+    for col, rec in enumerate(records):
+        name, title, note = rec
+        cell = t.cell(0, col)
+        cell.width = Inches(3.25)
+        pp = cell.paragraphs[0]
+        pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pp.paragraph_format.space_after = Pt(3)
+        im = Image.open(SHOTS / name)
+        width = min(2.75, 6.1 * im.width / im.height)
+        pp.add_run().add_picture(str(SHOTS / name), width=Inches(width))
+        pp = t.cell(1, col).paragraphs[0]
+        pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pp.paragraph_format.space_after = Pt(5)
+        rr = pp.add_run(f'Figure {first_number + col}: {title}')
+        rr.italic = True
+        rr.font.size = Pt(9)
+    for row in t.rows:
+        pr = row._tr.get_or_add_trPr()
+        pr.append(OxmlElement('w:cantSplit'))
+
 # Cover: match the provided reference's simple university/table hierarchy.
 p('Khulna University of Engineering & Technology (KUET)',True)
 p('Department of Computer Science and Engineering',True)
@@ -131,7 +155,7 @@ page()
 h('2.2 Non-functional requirements',2)
 bullets(['Privacy: access to each Firestore watchlist is restricted to the matching signed-in UID.','Compatibility: iOS 16 and Swift 5.7-compatible app code; Firebase Apple SDK fixed at 10.9.0 following the provided lab-tested project settings.','Usability: native controls, clear unread labels and source/fetch indicators; no fake release data on a failed request.','Maintainability: models, observable state, network access, storage and views have separate responsibilities.'])
 h('2.3 Tools and technologies',2)
-table(['Category','Tool / technology'],[['Language and interface','Swift, SwiftUI'],['Target / IDE / SDK','iOS 16 / Xcode 14.0 / Firebase 10.9.0'],['Public data','GitHub REST API - latest public release'],['Data parsing','URLSession, Codable, JSONDecoder'],['Authentication and database','Firebase Authentication and Cloud Firestore']],[1.7,4.8])
+table(['Category','Tool / technology'],[['Language and interface','Swift, SwiftUI'],['Target / built SDK','iOS 16 minimum; simulator SDK 26.5; Firebase 10.9.0'],['Public data','GitHub REST API - latest public release'],['Data parsing','URLSession, Codable, JSONDecoder'],['Authentication and database','Firebase Authentication and Cloud Firestore']],[1.7,4.8])
 h('3. System Design');h('3.1 Architecture',2)
 p('The app separates the user interface, observable models and service responsibilities. Views display published state and send actions to view models. GitHubService fetches releases, while the storage layer handles Firestore or the explicitly selected local demo store.')
 doc.add_picture(str(diagram()),width=Inches(6.5),height=Inches(2.0));p('Release Watch architecture: views, observable state and external data services.')
@@ -159,26 +183,26 @@ p('Adding a follow creates a watchlist document. The collection listener reads a
 h('4.6 Local demo and sample data',2)
 p('The local store persists demo follows in a separate JSON file. Cloud failures do not silently save to this file. Offline Samples is an explicit option that reads bundled real GitHub responses; sample results are labeled. A repository without a bundled response shows that limitation instead of receiving fabricated release notes.')
 h('4.7 Swift concepts from Labs 1-5',2)
-table(['Source topic','Concrete example'],[['Swift basics','Repository strings, release IDs, optional fields, guards, switches, loops, sorting closures and functions.'],['Classes, structs and protocols','Release and watch entries are structs; observable models are classes; the fetching protocol separates the client from its implementation.'],['Properties','Stored identity, computed title/unread state, static endpoint and deferred formatter/decoder where useful.'],['SwiftUI and navigation','Text, images, buttons, stacks, lists, form bindings, NavigationStack, NavigationLink and NavigationPath.'],['Firebase and observable JSON state','Email/password Auth, account-scoped Firestore CRUD, snapshot listener, Codable and published loading/result/error values.']],[2.05,4.45])
+table(['Source topic','Concrete example'],[['Swift basics','Repository strings, release IDs, optional fields, guards, switches, loops, sorting closures and functions.'],['Classes, structs and protocols','Release and watch entries are structs; observable models are classes; the fetching protocol separates the client from its implementation.'],['Properties','Stored identity, computed titles/dates and read state, and static validation/settings values.'],['SwiftUI and navigation','Text, images, buttons, stacks, lists, form bindings, NavigationStack, NavigationLink and NavigationPath.'],['Firebase and observable JSON state','Email/password Auth, account-scoped Firestore CRUD, snapshot listener, Codable and published loading/result/error values.']],[2.05,4.45])
 p('Console input, force unwrapping, bitwise operations and every alternative loop form are not forced into the app merely to reproduce individual slide examples. They remain language topics the student should be able to explain. The Firebase guide mentions additional services, but the supplied sample centers on Auth and Firestore.')
 page()
 
 h('4.8 Application screenshots',2)
-p('The figures below are reserved for screenshots from the running Release Watch application and the student\'s own Firestore project. They are not concept mockups. This draft does not claim those screenshots have been captured.')
-figure(1,figures[0]);figure(2,figures[1]);page()
-figure(3,figures[2]);figure(4,figures[3]);page()
-figure(5,figures[4]);figure(6,figures[5]);page()
+p('These six native app screenshots were returned with the successful Mac build. The watchlist and account screens explicitly use Local Demo, with live GitHub requests enabled. They demonstrate the interface and release lookup; they do not establish native Firebase sign-in or Firestore persistence.')
+figure_pair(1,figures[:2]);page()
+figure_pair(3,figures[2:4]);page()
+figure_pair(5,figures[4:6]);page()
 
 h('5. Results and Discussion')
 if complete:
     p(evidence.get('results_summary','The final runtime results are recorded in the accompanying evidence file.'))
 else:
     p('Eleven portable core tests passed on Linux using Swift 6 in Swift 5 language mode. Eleven Swift source files also passed syntax parsing. Separate REST tests against the student\'s real Firebase backend passed sign-up/sign-in, Firestore CRUD, rename, read-state persistence and security checks. These results do not establish an Xcode build or native iOS runtime: those checks and genuine screenshots remain outstanding.')
-table(['Check','Evidence status'],[['Portable core logic','11 XCTest cases passed: repository validation, JSON/errors, read state, persistence and network behavior.'],['Swift source syntax','11 files parsed in Swift 5 language mode; not an iOS type-check or build.'],['Firebase backend REST tests','Passed email sign-up/sign-in, create/read/rename/read-state/delete and test-data cleanup.'],['Firestore security REST tests','Denied unsigned and other-account access; rejected an 81-character display name.'],['Xcode build / actual iPhone UI','Verified' if evidence.get('xcode_build_verified') else 'Pending on the presentation Mac/device.'],['Native Firebase SDK runtime','Verified' if evidence.get('firebase_verified') else 'Not yet verified in the iOS app; backend REST tests passed.'],['Runtime screenshots','Complete' if all((SHOTS/f[0]).exists() for f in figures) else 'Pending; see figure positions.']],[2.5,4.0])
+table(['Check','Evidence status'],[['Core logic on Khalid\'s Mac','11 XCTest cases passed with zero failures in the returned log.'],['Xcode simulator build','BUILD SUCCEEDED in the returned xcodebuild log; Firebase resolved at 10.9.0.'],['Firebase backend REST tests','Passed email sign-up/sign-in, create/read/rename/read-state/delete and test-data cleanup.'],['Firestore security REST tests','Denied unsigned and other-account access; rejected an 81-character display name.'],['Native UI and live GitHub','Six returned screenshots show the app, Local Demo watchlist and fetched release details.'],['Native Firebase SDK runtime','Not established by the returned screenshots; they show Local Demo, which does not use Firebase.'],['Physical iPhone / signed build','Not tested by the supplied simulator build log.']],[2.5,4.0])
 h('6. Limitations')
-bullets(['Public repositories with published releases are supported; private repositories, draft releases and prereleases are outside the first-version scope.','GitHub limits unauthenticated requests by originating IP; a shared lab network can consume the same quota. Refresh is manual to keep requests modest.','No software installation, background polling, automatic push notification or full release-history browser is included.','Offline samples and local demo storage are separate fallbacks. They do not prove a successful live API call or Firebase operation.'])
+bullets(['Public repositories with published releases are supported; private repositories, draft releases and prereleases are outside the first-version scope.','GitHub limits unauthenticated requests by originating IP; a shared lab network can consume the same quota. Refresh is manual to keep requests modest.','No software installation, background polling, automatic push notification or full release-history browser is included.','The returned screenshots demonstrate Local Demo with live release lookup. Native email authentication and account-scoped Firestore persistence still require an app-level check; the separate backend REST checks passed.','Only a simulator build is evidenced. A signed physical-device build and its framework signing behavior have not been tested.'])
 h('7. Conclusion')
-p('Release Watch brings public release information and a private read history into one small application. Its design applies SwiftUI state management, value and programmatic navigation, Firebase Authentication, Firestore CRUD and JSON decoding. Final project readiness depends on running the packaged app on the presentation device, checking real Firebase access and replacing the draft figure positions with relevant runtime screenshots.')
+p('Release Watch applies SwiftUI state management, navigation and JSON decoding to a practical release-tracking interface. The returned Mac build succeeded, all eleven core tests passed, and the app screenshots show live release information in Local Demo. Firebase Authentication and Firestore are implemented and the backend checks passed; their native app workflow remains a separate verification step.')
 page()
 
 h('References')
@@ -194,9 +218,9 @@ refs=[
 ]
 for i,t in enumerate(refs,1):p(f'{i}. {t}')
 h('Appendix: Source Code and Verification')
-p('Source delivery: the accompanying ReleaseWatch project folder contains the Xcode project, Swift source, Firebase rules, sample JSON and setup/coverage/viva guides. No personal public repository URL is asserted in this draft.')
+p('Source repository: https://github.com/FahimHossen121/release-watch. The accompanying project contains the Xcode project, Swift source, Firebase rules, sample JSON and setup/coverage/viva guides. The Firebase client plist is provided privately and excluded from Git.')
 p('Small changes to practise before the viva: reverse the list sort, add a display-name length check, or add a Mark as Unread button. Explain the relevant state owner, binding and write before changing the code.')
-p('Core checks can be rerun with swift test from the project root. Read docs/SETUP.md before configuring the student\'s Firebase project. The project report should be printed only after the actual app screenshots and runtime test results have been added.')
+p('Core tests and a simulator build can be rerun with bash scripts/check-on-mac.command from the project root. The supplied build log ends with BUILD SUCCEEDED. The six screenshot files are preserved unchanged from Khalid\'s returned ZIP. Read docs/VALIDATION.md for the remaining native cloud verification step.')
 if not complete:
     h('Completion items before printing',2)
     bullets(['Run Release Watch on the lab Mac or an available iPhone simulator/device.','Run the configured Firebase sign-in, CRUD, persistence and two-account checks through the iOS app; the backend REST checks already passed.','Place the six genuine evidence screenshots in Report/screenshots using the names listed in screenshots/README.md.','Record verification in Report/evidence.json and rebuild this report. Confirm every page and caption before printing.'])
@@ -205,5 +229,5 @@ doc.core_properties.title='Release Watch - GitHub Release Tracker'
 doc.core_properties.author='Md Fahim Hossen'
 doc.core_properties.subject='CSE 3218 project report'
 doc.save(OUT)
-(SHOTS/'README.md').write_text('# Runtime screenshots required\n\n'+ '\n'.join(f'- `{f}`: {t}. {n}' for f,t,n in figures)+'\n\nUse screenshots from the actual app or own Firebase console. Do not use the generated concept mockup as runtime evidence.\n',encoding='utf8')
+(SHOTS/'README.md').write_text('# Captured runtime screenshots\n\n'+ '\n'.join(f'- `{f}`: {t}. {n}' for f,t,n in figures)+'\n\nThese six images are unchanged from Khalid\'s returned ZIP. The watchlist/account screens show Local Demo; they do not prove Firebase cloud operation. For an additional native cloud check, run scripts/capture-report-screenshots.command after signing in with a real Firebase account. It saves separate 07-10 evidence files without replacing the returned images. Do not mark native Firebase as verified without completing the app-level checks.\n',encoding='utf8')
 print(OUT)

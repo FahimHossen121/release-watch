@@ -1,0 +1,44 @@
+{
+  "received": "Khalid returned ReleaseWatch.zip on 2 December 2026",
+  "zip_sha256": "1b708f47da9210552f8b12dc0bccb40ab5878b6ef49097c50de724c1be7f35f4",
+  "build_result": "BUILD SUCCEEDED",
+  "destination": "generic/platform=iOS Simulator",
+  "code_signing_allowed": false,
+  "simulator_sdk": "iPhoneSimulator26.5.sdk",
+  "xcode_build": "17F113",
+  "xcode_marketing_version": "Not explicitly stated in the supplied logs",
+  "swift_tests": {
+    "passed": 11,
+    "failed": 0,
+    "platform_in_log": "arm64e-apple-macos14.0"
+  },
+  "firebase_version": "10.9.0",
+  "screenshots": [
+    {
+      "file": "01-sign-in.png",
+      "sha256": "3c8a50ad60ac86acd95c358c229046600501499ed006ff501e7c35dacc6f2045"
+    },
+    {
+      "file": "02-empty-watchlist.png",
+      "sha256": "f88bc40e3f913496c803a8bde0111e3631d30362e1b479f57f5d063cc1391e95"
+    },
+    {
+      "file": "03-add-repository.png",
+      "sha256": "29057ee1630a40e50549b56111c4a8e642bd5981e19179b9a3c86e29e81357e4"
+    },
+    {
+      "file": "04-watchlist.png",
+      "sha256": "81150dd776b989be7e47478de02bb48842a5130aad8e9eebe2a2ee830b5e8ca4"
+    },
+    {
+      "file": "05-release-detail.png",
+      "sha256": "fe23bef404b19f88cd2d1d6b9b7ee7e931bdca8c7a5188c29a4ed161a5832b1a"
+    },
+    {
+      "file": "06-account-menu.png",
+      "sha256": "3517efeddc3010cd0e686cae8c2879d10e7c0cde2ace781e7e12a43f586c5e07"
+    }
+  ],
+  "runtime_boundary": "Screenshots show Local Demo and live GitHub requests; native Firebase sign-in/Firestore CRUD not established.",
+  "physical_device_build_verified": false
+}

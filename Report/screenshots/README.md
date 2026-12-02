@@ -1,10 +1,10 @@
-# Runtime screenshots required
+# Captured runtime screenshots
 
-- `01-sign-in.png`: Sign-in and registration screen. Capture the actual app showing the email and password form. Do not include a real password.
-- `02-watchlist.png`: Watchlist with latest releases and unread filter. Capture the actual list after a live GitHub refresh. Keep version and data-source labels visible.
-- `03-add-edit.png`: Adding or editing a followed repository. Capture repository validation or a valid add/edit form in the running app.
-- `04-release-details.png`: Release detail and read-state action. Capture real release notes, the source/fetch label and Mark as Read or Mark as Unread action.
-- `05-firestore.png`: Account-scoped watchlist in Cloud Firestore. Capture the student's own Firestore data. Hide account identifiers not needed for the report.
-- `06-validation.png`: Error handling or persisted read state. Capture a real invalid repository error or the saved state after signing out and back in.
+- `01-sign-in.png`: Sign-in and registration interface. The configured app presents email/password authentication and a separate Local Demo entry.
+- `02-empty-watchlist.png`: Empty watchlist in Local Demo. Local Demo saves on the device. Offline Samples is switched off.
+- `03-add-repository.png`: Add Repository form. The form accepts a public repository and an optional display name.
+- `04-watchlist.png`: Watchlist with live GitHub releases. The Local Demo list contains Rectangle and SwiftLint, with fetched versions and timestamps.
+- `05-release-detail.png`: SwiftLint release details. The detail screen displays the fetched version, publication date, unread state and release notes.
+- `06-account-menu.png`: Local Demo account menu. The account menu identifies local storage and offers Leave Local Demo.
 
-Use screenshots from the actual app or own Firebase console. Do not use the generated concept mockup as runtime evidence.
+These six images are unchanged from Khalid's returned ZIP. The watchlist/account screens show Local Demo; they do not prove Firebase cloud operation. For an additional native cloud check, run scripts/capture-report-screenshots.command after signing in with a real Firebase account. It saves separate 07-10 evidence files without replacing the returned images. Do not mark native Firebase as verified without completing the app-level checks.

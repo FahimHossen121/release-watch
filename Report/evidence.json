@@ -1,10 +1,14 @@
 {
-  "xcode_build_verified": false,
+  "xcode_build_verified": true,
   "firebase_verified": false,
-  "results_summary": "11 core tests and 11 Swift source syntax checks passed; live Firebase REST backend tests passed. Native iOS/Xcode build and Firebase SDK runtime remain unverified.",
-  "screenshots": "Six genuine runtime images required; see screenshots/README.md.",
+  "results_summary": "The returned Mac logs show a successful iOS Simulator build and eleven passing core tests with zero failures. Six native app screenshots demonstrate the sign-in interface, Local Demo watchlist, add form, live GitHub releases, release details and account menu. Separate Firebase REST tests passed. The screenshots do not establish native Firebase sign-in or Firestore persistence.",
+  "screenshots": "Six unchanged native app screenshots returned by Khalid. Watchlist/account captures use Local Demo with Offline Samples off; no native cloud screenshot supplied.",
   "backend_rest_verified": true,
   "core_test_count": 11,
   "swift_syntax_file_count": 11,
-  "backend_evidence": "../docs/cloud-smoke-results.json"
+  "backend_evidence": "../docs/cloud-smoke-results.json",
+  "native_ui_verified": true,
+  "live_github_ui_verified": true,
+  "native_build_evidence": "../docs/BUILD_EVIDENCE.json",
+  "native_firebase_boundary": "Not verified by the returned material. Local Demo does not use Firebase."
 }

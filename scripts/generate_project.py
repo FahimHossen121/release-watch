@@ -87,7 +87,7 @@ package = add("XCRemoteSwiftPackageReference", "firebase-package", {
 })
 dependencies = []
 framework_builds = []
-for product_name in ["FirebaseCore", "FirebaseAuth", "FirebaseFirestore"]:
+for product_name in ["FirebaseAuth", "FirebaseFirestore"]:
     dependency = add("XCSwiftPackageProductDependency", product_name, {
         "package": package, "productName": product_name,
     })
@@ -120,6 +120,29 @@ optional_plist_phase = add("PBXShellScriptBuildPhase", "optional-plist-phase", {
     "inputPaths": "()", "outputPaths": "()", "name": q("Copy optional Firebase configuration"),
     "runOnlyForDeploymentPostprocessing": "0", "shellPath": q("/bin/sh"),
     "shellScript": q(script), "showEnvVarsInLog": "0",
+})
+
+grpc_script = r"""set -eu
+# Firebase 10.9.0 ships gRPC frameworks whose bundle IDs contain '+', which newer Xcode rejects during app validation.
+frameworks_dir="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}"
+[ -d "$frameworks_dir" ] || exit 0
+for plist in "$frameworks_dir"/*.framework/Info.plist; do
+    [ -f "$plist" ] || continue
+    identifier=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$plist" 2>/dev/null || true)
+    case "$identifier" in
+        *+*)
+            cleaned=$(printf '%s' "$identifier" | /usr/bin/sed 's/+/p/g')
+            /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $cleaned" "$plist"
+            echo "Release Watch: framework bundle ID $identifier -> $cleaned"
+            ;;
+    esac
+done
+"""
+grpc_bundle_id_phase = add("PBXShellScriptBuildPhase", "grpc-bundle-id-phase", {
+    "alwaysOutOfDate": "1", "buildActionMask": "2147483647", "files": "()",
+    "inputPaths": "()", "outputPaths": "()", "name": q("Fix embedded framework bundle IDs"),
+    "runOnlyForDeploymentPostprocessing": "0", "shellPath": q("/bin/sh"),
+    "shellScript": q(grpc_script), "showEnvVarsInLog": "0",
 })
 
 def build_settings(settings):
@@ -183,7 +206,7 @@ project_list = config_list("project-config-list", project_configs)
 target_list = config_list("target-config-list", target_configs)
 target_id = add("PBXNativeTarget", "target", {
     "buildConfigurationList": target_list,
-    "buildPhases": array([sources_phase, frameworks_phase, resources_phase, optional_plist_phase]),
+    "buildPhases": array([sources_phase, frameworks_phase, resources_phase, optional_plist_phase, grpc_bundle_id_phase]),
     "buildRules": "()", "dependencies": "()", "name": "ReleaseWatch",
     "packageProductDependencies": array(dependencies), "productName": "ReleaseWatch",
     "productReference": product, "productType": q("com.apple.product-type.application"),
