@@ -201,21 +201,27 @@ def page_break():
     doc.add_page_break()
 
 
-# Compact opening: course identity and purpose share the first page.
-for text, size, bold in [
-    ("Khulna University of Engineering & Technology", 11, True),
-    ("Department of Computer Science and Engineering", 10.5, False),
-    ("CSE 3218: Mobile Computing Laboratory", 10.5, False),
-    ("Release Watch", 22, True),
-    ("A personal watchlist for public GitHub releases", 12, False),
-    ("Md Fahim Hossen (2207007), Group A1", 11, False),
-    ("Submitted to Mr. Md. Repon Islam, Assistant Professor\nMs. Most. Kaniz Fatema Isha, Lecturer", 10.5, False),
-    ("Project report, 2 December 2026", 10.5, False),
-]:
+# A standalone cover; the following content pages keep the compact layout.
+for index, (text, size, bold, gap) in enumerate([
+    ("Khulna University of Engineering & Technology", 12, True, 6),
+    ("Department of Computer Science and Engineering", 11, False, 6),
+    ("CSE 3218: Mobile Computing Laboratory", 11, False, 36),
+    ("Release Watch", 30, True, 12),
+    ("A personal watchlist for public GitHub releases", 14, False, 36),
+    ("Project report", 12, True, 16),
+    ("Md Fahim Hossen\nRoll 2207007\nGroup A1", 12, False, 30),
+    ("Submitted to", 11, False, 8),
+    ("Mr. Md. Repon Islam, Assistant Professor", 12, False, 6),
+    ("Ms. Most. Kaniz Fatema Isha, Lecturer", 12, False, 30),
+    ("2 December 2026", 12, False, 0),
+]):
     item = paragraph(text, bold=bold, align=WD_ALIGN_PARAGRAPH.CENTER)
-    item.paragraph_format.space_after = Pt(4)
+    item.paragraph_format.space_after = Pt(gap)
+    if index == 0:
+        item.paragraph_format.space_before = Pt(24)
     for run in item.runs:
         run.font.size = Pt(size)
+page_break()
 
 # Page 2: the problem and the app's own task flow.
 heading("Purpose and use")
