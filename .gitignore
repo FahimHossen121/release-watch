@@ -32,5 +32,8 @@ __pycache__/
 /Report/reference/
 /Report/rendered/
 /Report/rendered-final/
+/Report/rendered-revised/
+/Report/qa-workflow*/
 /Report/*_DRAFT.*
+/Report/architecture.png
 /Report/QA.md

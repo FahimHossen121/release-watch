@@ -17,10 +17,15 @@ Follow [Khalid's Mac handoff](docs/KHALID_HANDOFF.md) for the build, app checks,
 - `ReleaseWatch/Views`: sign-in, watchlist, forms and release details.
 - `Firebase/firestore.rules`: per-user watchlist access rules.
 - `Tests`: portable tests; they do not build the iOS app.
-- `Report`: report draft and runtime evidence instructions.
+- `Report`: project report, six native screenshots and runtime evidence notes.
 
 The app does not need a GitHub token. Read [Security](docs/SECURITY.md) before packaging or sharing configuration files.
 
 ## Project report
 
 The completed report with the six returned screenshots is in `Report/ReleaseWatch_Project_Report_2207007.pdf` (editable DOCX alongside it). Its results distinguish the successful simulator run and backend REST checks from the remaining native cloud check. The source includes Khalid's tested build configuration and locked package resolutions.
+
+## Setup and code explanation
+
+- [Step-by-step Mac setup](documents/SETUP_GUIDE.md): files, Xcode, Firebase configuration, running and checking the app.
+- [Code explained in small blocks](documents/CODE_EXPLAINED.md): file map, data flow, SwiftUI/Firebase/JSON code and practical changes for the viva.
